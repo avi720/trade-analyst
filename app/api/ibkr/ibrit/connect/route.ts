@@ -30,7 +30,7 @@ const schema = z.object({
 });
 
 // POST /api/ibkr/ibrit/connect — saves the IBRIT Web Service token + query ID
-// the user copied from IBKR Portal > Third-Party Data Feeds, after checking
+// the user copied from IBKR Portal > Third-Party Services, after checking
 // them against IBKR, then runs the first sync (full history) in the background.
 export async function POST(req: NextRequest) {
   const supabase = await createClient();
