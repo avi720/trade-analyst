@@ -64,9 +64,12 @@ function Guide({ open, onToggle }: { open: boolean; onToggle: () => void }) {
 
           <div>
             <p className="text-text-main font-medium mb-1">שלב 2: הפעלת Trade Analyst והעתקת הפרטים</p>
-            <p>בתפריט של ה-Portal (אצל חלק מהחשבונות התפריט נקרא Performance &amp; Reports במקום Reporting):</p>
+            <p>בתפריט של ה-Portal:</p>
             <p dir="ltr" className="my-2 font-mono text-xs text-text-main">
               {PORTAL_PATH.join(" → ")}
+            </p>
+            <p className="mb-2">
+              אם אין אצלכם Reporting בתפריט, חפשו את <bdi>Performance &amp; Reports</bdi> במקומו.
             </p>
             <p>
               לחצו על אייקון ה-&apos;+&apos; לעריכה וסמנו את Trade Analyst. ה-Token וה-Query ID יופיעו מיד,
