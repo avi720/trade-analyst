@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, Loader2, Mail } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, Loader2 } from "lucide-react";
 import { formatRelativeTime, type ConnectionStatus } from "./broker-connection";
 import { IBRIT_TOKEN_INVALID_STATUS, ibritTokenExpiresAt } from "@/lib/ibkr/ibrit-token";
 
-// Login entry points, not deep links: the Third-Party Data Feeds page sits
+// Login entry points, not deep links: the Third-Party Services page sits
 // behind the Portal login, and a deep link doesn't survive the SSO redirect.
 // Interactive Israel clients sign in through IBKR's white-label domain.
 const LOGIN_LINKS = [
@@ -13,16 +13,9 @@ const LOGIN_LINKS = [
   { label: "כניסה ישירה ל-IBKR", href: "https://www.interactivebrokers.com/sso/Login" },
 ];
 
-// Until IBKR ships the self-service listing, a client has to ask for the feed by email.
-const REQUEST_FEED_MAILTO =
-  "mailto:reportingintegration@interactivebrokers.com" +
-  `?subject=${encodeURIComponent("Request: Trade Analyst Web Service feed")}` +
-  `&body=${encodeURIComponent(
-    "Hello,\n\nPlease enable the Trade Analyst Web Service feed (tradeanalyst-ws) on my account.\n\nAccount number: \n\nThank you",
-  )}`;
-
-// Path in the IBKR Portal where the token and query ID are shown.
-const PORTAL_PATH = ["Reporting", "Third-Party Reports", "Third-Party Data Feeds", "Trade Analyst (ws)"];
+// Self-service listing in the IBKR Portal (live since 2026-11-18): the client ticks
+// Trade Analyst there and the token and query ID are shown right away.
+const PORTAL_PATH = ["Reporting", "Third-Party Reports", "Third-Party Services"];
 
 // Set once the final-screen screenshot is added under public/.
 const GUIDE_SCREENSHOT: { src: string; alt: string } | null = null;
@@ -52,19 +45,7 @@ function Guide({ open, onToggle }: { open: boolean; onToggle: () => void }) {
       {open && (
         <div className="p-4 border-t border-border space-y-4 text-sm text-text-dim">
           <div>
-            <p className="text-text-main font-medium mb-1">שלב 1: בקשת הפעלה מ-IBKR (פעם אחת)</p>
-            <p className="mb-2">
-              שלחו מייל ל-IBKR עם מספר החשבון שלכם ובקשו להפעיל את שירות Trade Analyst. הם יאשרו במייל
-              כשהשירות פעיל, בדרך כלל תוך יום עסקים.
-            </p>
-            <a href={REQUEST_FEED_MAILTO} className={linkButtonClass}>
-              <Mail size={14} />
-              פתיחת מייל מוכן ל-IBKR
-            </a>
-          </div>
-
-          <div>
-            <p className="text-text-main font-medium mb-1">שלב 2: כניסה לחשבון IBKR</p>
+            <p className="text-text-main font-medium mb-1">שלב 1: כניסה לחשבון IBKR</p>
             <div className="flex flex-wrap gap-2">
               {LOGIN_LINKS.map((link) => (
                 <a
@@ -82,12 +63,18 @@ function Guide({ open, onToggle }: { open: boolean; onToggle: () => void }) {
           </div>
 
           <div>
-            <p className="text-text-main font-medium mb-1">שלב 3: העתקת הפרטים</p>
+            <p className="text-text-main font-medium mb-1">שלב 2: הפעלת Trade Analyst והעתקת הפרטים</p>
             <p>בתפריט של ה-Portal:</p>
             <p dir="ltr" className="my-2 font-mono text-xs text-text-main">
               {PORTAL_PATH.join(" → ")}
             </p>
-            <p>שם יופיעו ה-Token וה-Query ID. העתיקו אותם לשדות למטה.</p>
+            <p className="mb-2">
+              אם אין אצלכם Reporting בתפריט, חפשו את <bdi>Performance &amp; Reports</bdi> במקומו.
+            </p>
+            <p>
+              לחצו על אייקון ה-&apos;+&apos; לעריכה וסמנו את Trade Analyst. ה-Token וה-Query ID יופיעו מיד,
+              העתיקו אותם לשדות למטה. ייתכן שהנתונים יהיו זמינים רק מיום העסקים הבא.
+            </p>
             {GUIDE_SCREENSHOT && (
               // eslint-disable-next-line @next/next/no-img-element
               <img

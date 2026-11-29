@@ -26,7 +26,7 @@ export function dueReminderDays(expiresAt: Date, now: Date, sentDays: number | n
   return due;
 }
 
-const PORTAL_PATH = "Reporting → Third-Party Reports → Third-Party Data Feeds → Trade Analyst (ws)";
+const PORTAL_PATH = "Reporting → Third-Party Reports → Third-Party Services";
 
 const EXPIRY_DATE = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Jerusalem",
