@@ -55,5 +55,8 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "overrides": {
+    "unzipper": "^0.12.5"
   }
 }
