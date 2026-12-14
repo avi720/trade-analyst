@@ -17,6 +17,9 @@ const LEARN_SOURCE_FILES = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // unzipper (via exceljs, pinned by the override in package.json) has a lazy require of
+  // @aws-sdk/client-s3, which is not installed. Bundling it fails the build.
+  serverExternalPackages: ['unzipper'],
   // Both keys: the route is matched with or without the (dashboard) group in its path
   // depending on the build stage.
   outputFileTracingIncludes: {
